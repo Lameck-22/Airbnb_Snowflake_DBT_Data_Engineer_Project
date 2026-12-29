@@ -4,7 +4,7 @@ An end-to-end data engineering project that ingests raw Airbnb datasets from **A
 
 ---
 
-## 🏗️ Architecture
+##  Architecture
 
 ![Airbnb Snowflake dbt Architecture](assets/architecture.png)
 
@@ -12,14 +12,14 @@ An end-to-end data engineering project that ingests raw Airbnb datasets from **A
 1. **Data Lake (Amazon S3):** Stores raw Airbnb source files (CSV/Parquet).
 2. **Ingestion & Staging (Snowflake):** Connects to S3 via an External Stage and loads raw files into Snowflake staging tables using `COPY INTO`.
 3. **Transformation (dbt Core):**
-   * **🥉 Bronze Layer:** Raw ingestion and incremental models preserving source fidelity from staging.
-   * **🥈 Silver Layer:** Data cleaning, deduplication, type standardization, and entity joins.
-   * **🥇 Gold Layer:** Business-level aggregations, dimensional models, and reporting marts.
+   * ** Bronze Layer:** Raw ingestion and incremental models preserving source fidelity from staging.
+   * ** Silver Layer:** Data cleaning, deduplication, type standardization, and entity joins.
+   * ** Gold Layer:** Business-level aggregations, dimensional models, and reporting marts.
 4. **Data Quality & Governance:** Automated dbt schema/custom tests, SCD Type 2 snapshots, and auto-generated lineage documentation.
 
 ---
 
-## 🛠️ Tech Stack
+##  Tech Stack
 
 * **Cloud Storage:** Amazon S3
 * **Cloud Data Warehouse:** Snowflake
@@ -28,7 +28,7 @@ An end-to-end data engineering project that ingests raw Airbnb datasets from **A
 
 ---
 
-## 📂 Repository Structure
+## Repository Structure
 
 ```text
 Airbnb_Snowflake_DBT_Data_Engineer_Project/
@@ -49,7 +49,7 @@ Airbnb_Snowflake_DBT_Data_Engineer_Project/
 └── README.md                    # Project documentation
 ```
 
-## 🚀 Getting Started
+## Getting Started
 
 ### 1. Prerequisites
 * Python 3.9+
@@ -60,5 +60,53 @@ Airbnb_Snowflake_DBT_Data_Engineer_Project/
 ```bash
 git clone https://github.com
 cd Airbnb_Snowflake_DBT_Data_Engineer_Project
+```
+### 3. Set Up Virtual Environment & Install Dependencies
+```bash
+python -m venv venv
+source venv/bin/activate  # On Windows: venv\Scripts\activate
+pip install -r requirements.txt
+```
+### 4. Configure Snowflake Connection
+
+Update `profiles.yml` (or copy it to `~/.dbt/profiles.yml`) with your Snowflake credentials:
+
+```yaml
+aws_dbt_snowflake_proj:
+  target: dev
+  outputs:
+    dev:
+      type: snowflake
+      account: <your_snowflake_account>
+      user: <your_username>
+      password: <your_password>
+      role: <your_role>
+      database: <your_database>
+      warehouse: <your_warehouse>
+      schema: <default_schema>
+      threads: 4
+```
+### 5. Run the dbt Pipeline
+
+Navigate into the dbt project folder and execute the pipeline:
+
+```bash
+cd aws_dbt_snowflake_proj
+
+# Verify database connection
+dbt debug
+
+# Run snapshots (SCD Type 2)
+dbt snapshot
+
+# Build Bronze, Silver, and Gold models
+dbt run
+
+# Run data quality tests
+dbt test
+
+# Generate and serve documentation
+dbt docs generate
+dbt docs serve
 ```
 
