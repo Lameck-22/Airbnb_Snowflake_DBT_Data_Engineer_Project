@@ -1,0 +1,14 @@
+aws_dbt_snowflake_proj:
+  outputs:
+    dev:
+      account: TNTWQDL-ZF11637
+      database: AIRBNB
+      password: xxxxxxxxxxxx
+      role: ACCOUNTADMIN
+      schema: default
+      threads: 1
+      type: snowflake
+      user: LAMSOLUOCH@GMAIL.COM
+      warehouse: COMPUTE_WH
+  target: dev
+
