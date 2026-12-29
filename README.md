@@ -1,0 +1,49 @@
+# Airbnb End-to-End Data Engineering Pipeline (AWS S3, Snowflake & dbt)
+
+An end-to-end data engineering project that ingests raw Airbnb datasets from **Amazon S3** into a **Snowflake** staging layer and transforms them into an analytics-ready **Medallion Architecture** (Bronze, Silver, Gold) using **dbt Core**.
+
+---
+
+## 🏗️ Architecture
+
+![Airbnb Snowflake dbt Architecture](assets/architecture.png)
+
+### Data Flow Overview
+1. **Data Lake (Amazon S3):** Stores raw Airbnb source files (CSV/Parquet).
+2. **Ingestion & Staging (Snowflake):** Connects to S3 via an External Stage and loads raw files into Snowflake staging tables using `COPY INTO`.
+3. **Transformation (dbt Core):**
+   * **🥉 Bronze Layer:** Raw ingestion and incremental models preserving source fidelity from staging.
+   * **🥈 Silver Layer:** Data cleaning, deduplication, type standardization, and entity joins.
+   * **🥇 Gold Layer:** Business-level aggregations, dimensional models, and reporting marts.
+4. **Data Quality & Governance:** Automated dbt schema/custom tests, SCD Type 2 snapshots, and auto-generated lineage documentation.
+
+---
+
+## 🛠️ Tech Stack
+
+* **Cloud Storage:** Amazon S3
+* **Cloud Data Warehouse:** Snowflake
+* **Data Transformation:** dbt Core (`dbt-snowflake`)
+* **Languages:** SQL, Jinja, Python
+
+---
+
+## 📂 Repository Structure
+
+```text
+Airbnb_Snowflake_DBT_Data_Engineer_Project/
+├── aws_dbt_snowflake_proj/      # Main dbt project directory
+│   ├── analyses/                # Ad-hoc analytical SQL queries
+│   ├── macros/                  # Reusable Jinja macros
+│   ├── models/                  # Medallion transformation models
+│   │   ├── bronze/              # Raw ingestion & incremental models
+│   │   ├── silver/              # Cleaned, standardized & joined models
+│   │   └── gold/                # Business aggregates & marts
+│   ├── seeds/                   # Static lookup CSV files
+│   ├── snapshots/               # SCD Type 2 historical tracking
+│   ├── tests/                   # Custom data quality tests
+│   └── dbt_project.yml          # dbt project configuration
+├── logs/                        # dbt execution logs
+├── profiles.yml                 # Snowflake connection profile template
+├── requirements.txt             # Python & dbt dependencies
+└── README.md                    # Project documentation
