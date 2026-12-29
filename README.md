@@ -47,3 +47,18 @@ Airbnb_Snowflake_DBT_Data_Engineer_Project/
 ├── profiles.yml                 # Snowflake connection profile template
 ├── requirements.txt             # Python & dbt dependencies
 └── README.md                    # Project documentation
+```
+
+## 🚀 Getting Started
+
+### 1. Prerequisites
+* Python 3.9+
+* A **Snowflake** account with appropriate roles, warehouse, database, and schemas configured
+* An **AWS S3** bucket containing the raw Airbnb files and a Snowflake Storage Integration / External Stage
+
+### 2. Clone the Repository
+```bash
+git clone https://github.com
+cd Airbnb_Snowflake_DBT_Data_Engineer_Project
+```
+
