@@ -5,16 +5,15 @@ An end-to-end data engineering project that ingests raw Airbnb datasets from **A
 ---
 
 ##  Architecture
-
-![Airbnb Snowflake dbt Architecture](assets/architecture.png)
+<img width="1344" height="756" alt="image_4988f472" src="https://github.com/user-attachments/assets/5d724327-0025-455f-ab62-89dcd79c094d" />
 
 ### Data Flow Overview
 1. **Data Lake (Amazon S3):** Stores raw Airbnb source files (CSV/Parquet).
 2. **Ingestion & Staging (Snowflake):** Connects to S3 via an External Stage and loads raw files into Snowflake staging tables using `COPY INTO`.
 3. **Transformation (dbt Core):**
-   * ** Bronze Layer:** Raw ingestion and incremental models preserving source fidelity from staging.
-   * ** Silver Layer:** Data cleaning, deduplication, type standardization, and entity joins.
-   * ** Gold Layer:** Business-level aggregations, dimensional models, and reporting marts.
+   Bronze Layer: Raw ingestion and incremental models preserving source fidelity from staging.
+   Silver Layer: Data cleaning, deduplication, type standardization, and entity joins.
+   Gold Layer: Business-level aggregations, dimensional models, and reporting marts.
 4. **Data Quality & Governance:** Automated dbt schema/custom tests, SCD Type 2 snapshots, and auto-generated lineage documentation.
 
 ---
@@ -109,4 +108,11 @@ dbt test
 dbt docs generate
 dbt docs serve
 ```
+### Sample Snowflake Query
+<img width="1366" height="646" alt="Screenshot (72)" src="https://github.com/user-attachments/assets/8844ebd8-2c95-498e-8359-c13da32094d0" />
 
+### DBT Core Screenshots
+<img width="1366" height="768" alt="Screenshot (70)" src="https://github.com/user-attachments/assets/f86c2562-5ac8-415f-9546-5e9b8458de3b" />
+
+**Lineage**
+<img width="1366" height="768" alt="Screenshot (69)" src="https://github.com/user-attachments/assets/8a8c5071-7e41-4daa-a591-27e82040bc2a" />
