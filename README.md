@@ -114,5 +114,5 @@ dbt docs serve
 ### DBT Core Screenshots
 <img width="1366" height="768" alt="Screenshot (70)" src="https://github.com/user-attachments/assets/f86c2562-5ac8-415f-9546-5e9b8458de3b" />
 
-**Lineage**
+**Lineage in DBT**
 <img width="1366" height="768" alt="Screenshot (69)" src="https://github.com/user-attachments/assets/8a8c5071-7e41-4daa-a591-27e82040bc2a" />
